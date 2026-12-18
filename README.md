@@ -1,12 +1,12 @@
 # Go Secure Lab · Cloud9 y GitHub Actions
 
-Taller de desarrollo seguro con cuatro pedidos ficticios. La rama inicial contiene una regla de acceso para revisar y un error de cálculo. Los estudiantes corrigen el cálculo en su propia copia y revisan la autorización mediante sus pruebas. El workflow muestra resultados y cobertura en GitHub Actions. No hay despliegue.
+Taller de desarrollo seguro con cuatro pedidos ficticios. La rama inicial contiene una regla de acceso incorrecta y un error de cálculo. Los estudiantes corrigen ambos en su propia copia. El workflow muestra resultados y cobertura en GitHub Actions. No hay despliegue.
 
 ## Preparación del docente
 
 El repositorio del taller está en https://github.com/DevSecOps-vxvera/GoSecureLab
 
-1. Conserva `main` como plantilla con el error de cálculo.
+1. Conserva `main` como plantilla con los errores de acceso y cálculo.
 2. En Settings → Actions → General, comprueba que Actions esté habilitado según la política de tu cuenta.
 3. Comparte el enlace del repositorio con los estudiantes. Cada uno trabaja en su fork y rama.
 4. En Ubuntu comprueba `git --version` y `go version`. Se requiere Go 1.23 o posterior. Consulta https://go.dev/doc/install si hace falta.
@@ -26,11 +26,11 @@ go test -v ./...
 ```
 
 3. Lee `orders.go`, `access.go` y sus pruebas. La regla de descuento aplica 10% al subtotal. La regla de acceso permite al propietario autenticado consultar su pedido y deniega a otros usuarios y a quien no esté autenticado. La identidad del ejercicio es un dato simulado, que en una aplicación real debe proceder del servidor.
-4. Corrige el cálculo en tu rama y revisa la autorización. Ejecuta `go test -v ./...` hasta que pasen las pruebas.
+4. Corrige ambas reglas en tu rama. Ejecuta `go test -v ./...` hasta que pasen las pruebas.
 5. Envía los cambios.
 
 ```bash
-git add orders.go
+git add orders.go access.go
 git commit -m "Completar reglas del taller"
 git push -u origin HEAD
 ```
@@ -39,7 +39,7 @@ git push -u origin HEAD
 
 ## Resultados
 
-El workflow se activa con push y pull request. Comprueba formato, go vet, compilación, integridad de módulos, pruebas unitarias y cobertura. La versión inicial falla en las pruebas de descuentos de varias unidades. Las pruebas de acceso deben pasar. Consulta los logs de Unit tests and coverage y el resumen de cobertura.
+El workflow se activa con push y pull request. Comprueba formato, go vet, compilación, integridad de módulos, pruebas unitarias y cobertura. La versión inicial falla en la prueba de acceso de otra cuenta y en las pruebas de descuentos de varias unidades. Consulta los logs de Unit tests and coverage y el resumen de cobertura.
 
 ## Revisión guiada
 
