@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   static:
-    name: Format and static checks
+    name: Format and build checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,12 +24,22 @@ jobs:
             printf '%s\n' "$files"
             exit 1
           fi
-      - name: Static analysis
-        run: go vet ./...
       - name: Compile
         run: go build ./...
       - name: Dependency integrity
         run: go mod verify
+
+  vet:
+    name: Go static analysis (go vet)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Run go vet
+        run: go vet ./...
 
   unit:
     name: Unit tests and coverage
