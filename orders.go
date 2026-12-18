@@ -18,5 +18,5 @@ var orders = []Order{
 // The starting implementation contains a deliberate classroom error.
 func Quote(unitPrice, quantity int) int {
 	subtotal := unitPrice * quantity
-	return subtotal - unitPrice/10
+	return subtotal - subtotal/10
 }
