@@ -1,22 +1,15 @@
 # Go Secure Lab · Cloud9 y GitHub Actions
 
-Taller de desarrollo seguro con cuatro pedidos ficticios. La rama inicial contiene una regla de acceso para revisar y un error de cálculo. Los estudiantes corrigen ambos en su propia copia. El workflow muestra resultados y cobertura en GitHub Actions. No hay despliegue.
+Taller de desarrollo seguro con cuatro pedidos ficticios. La rama inicial contiene una regla de acceso para revisar y un error de cálculo. Los estudiantes corrigen el cálculo en su propia copia y revisan la autorización mediante sus pruebas. El workflow muestra resultados y cobertura en GitHub Actions. No hay despliegue.
 
 ## Preparación del docente
 
-1. En Ubuntu comprueba `git --version` y `go version`. El proyecto requiere Go 1.23 o posterior. Instálalo siguiendo https://go.dev/doc/install si hace falta.
-2. Crea un repositorio vacío en GitHub, por ejemplo `GoSecureLab`. Para usar Fork con una cuenta personal gratuita, un repositorio público facilita el taller. Usa únicamente datos ficticios. Para un repositorio privado, revisa las políticas de acceso y las opciones de copia de tu organización.
-3. Desde esta carpeta ejecuta los comandos siguientes, reemplazando `USUARIO` por tu cuenta.
+El repositorio del taller está en https://github.com/DevSecOps-vxvera/GoSecureLab
 
-```bash
-git init -b main
-git add .
-git commit -m "Preparar taller Go"
-git remote add origin https://github.com/USUARIO/GoSecureLab.git
-git push -u origin main
-```
-
-Para autenticar Git por HTTPS puedes usar `gh auth login` y `gh auth setup-git` si tienes GitHub CLI. En GitHub revisa Settings → Actions → General y habilita Actions si la política lo permite. La ejecución inicial debe mostrar pruebas fallidas.
+1. Conserva `main` como plantilla con el error de cálculo.
+2. En Settings → Actions → General, comprueba que Actions esté habilitado según la política de tu cuenta.
+3. Comparte el enlace del repositorio con los estudiantes. Cada uno trabaja en su fork y rama.
+4. En Ubuntu comprueba `git --version` y `go version`. Se requiere Go 1.23 o posterior. Consulta https://go.dev/doc/install si hace falta.
 
 ## Estudiante
 
